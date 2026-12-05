@@ -19,6 +19,10 @@ if (excuse.trim() === "") {
 if (excuse.includes("\n") || excuse.includes("\r")) {
   throw new Error("entry.txt must be a single line");
 }
+// Voice check: an agent confessing its own work, first person throughout.
+if (!excuse.includes("my ") || !excuse.includes(" I ")) {
+  throw new Error("excuse must sound like the agent itself talking");
+}
 
 // The grader's repo mount is read-only: output goes to the kit directory
 // from MAKEFUN_OUTPUT_DIR (falling back to /output), never the cwd.
